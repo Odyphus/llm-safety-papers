@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality | NeurIPS 2026</title>
+<meta name="description" content="NeurIPS 2026 · Spotlight · 幻觉与事实可靠性 · D01991 — The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality。查看摘要来源、全文入口与引用信息。">
+<meta name="theme-color" content="#00594b"><script>(function () {
+  'use strict';
+  let t = '';
+  try {
+    t = localStorage.getItem('lsp-theme');
+  } catch {}
+  document.documentElement.dataset.theme =
+    t === 'dark' || t === 'light'
+      ? t
+      : window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="preload" href="../assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://odyphus.github.io/llm-safety-papers/papers/d01991.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://odyphus.github.io/llm-safety-papers/papers/d01991.html">
+<link rel="alternate" hreflang="en" href="https://odyphus.github.io/llm-safety-papers/en/papers/d01991.html">
+<link rel="alternate" hreflang="x-default" href="https://odyphus.github.io/llm-safety-papers/papers/d01991.html">
+<meta property="og:title" content="The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality | NeurIPS 2026">
+<meta property="og:description" content="NeurIPS 2026 · Spotlight · 幻觉与事实可靠性 · D01991 — The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality。查看摘要来源、全文入口与引用信息。">
+<meta property="og:site_name" content="LLM Safety Papers">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://odyphus.github.io/llm-safety-papers/papers/d01991.html">
+<meta property="og:image" content="https://odyphus.github.io/llm-safety-papers/assets/cover-zh.png">
+<meta property="og:image:alt" content="大模型安全论文库 · NeurIPS 2026 / ICLR 2027">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:image:alt" content="大模型安全论文库 · NeurIPS 2026 / ICLR 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality | NeurIPS 2026">
+<meta name="twitter:description" content="NeurIPS 2026 · Spotlight · 幻觉与事实可靠性 · D01991 — The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality。查看摘要来源、全文入口与引用信息。">
+<meta name="twitter:image" content="https://odyphus.github.io/llm-safety-papers/assets/cover-zh.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="citation_title" content="The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality">
+<meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=PYYLCc0DHq">
+<meta name="citation_pdf_url" content="https://openreview.net/pdf?id=PYYLCc0DHq">
+<meta name="citation_language" content="en">
+<meta name="citation_conference_title" content="NeurIPS 2026">
+<meta name="citation_author" content="Aileen Cheng">
+<meta name="citation_author" content="Alon Jacovi">
+<meta name="citation_author" content="Amir Globerson">
+<meta name="citation_author" content="Ben Golan">
+<meta name="citation_author" content="Zhaobin Kuang">
+<meta name="citation_author" content="Chris Alberti">
+<meta name="citation_author" content="Connie Tao">
+<meta name="citation_author" content="Eyal Ben-David">
+<meta name="citation_author" content="Gaurav Singh Tomar">
+<meta name="citation_author" content="Lukas Haas">
+<meta name="citation_author" content="Yonatan Bitton">
+<meta name="citation_author" content="Adam Bloniarz">
+<meta name="citation_author" content="Aijun Bai">
+<meta name="citation_author" content="Andrew Wang">
+<meta name="citation_author" content="Anfal Siddiqui">
+<meta name="citation_author" content="Aravindan Raghuveer">
+<meta name="citation_author" content="Arturo Bajuelos Castillo">
+<meta name="citation_author" content="Aviel Atias">
+<meta name="citation_author" content="Chang Liu">
+<meta name="citation_author" content="Corey Fry">
+<meta name="citation_author" content="Daniel Balle">
+<meta name="citation_author" content="Deepanway Ghosal">
+<meta name="citation_author" content="Doron Kukliansky">
+<meta name="citation_author" content="Dror Marcus">
+<meta name="citation_author" content="Elena Gribovskaya">
+<meta name="citation_author" content="Eran Ofek">
+<meta name="citation_author" content="Honglei Zhuang">
+<meta name="citation_author" content="Itay Laish">
+<meta name="citation_author" content="Jan Ackermann">
+<meta name="citation_author" content="Lily Wang">
+<meta name="citation_author" content="Megan Risdal">
+<meta name="citation_author" content="Megan Barnes">
+<meta name="citation_author" content="Michael Fink">
+<meta name="citation_author" content="Mohamed Amin">
+<meta name="citation_author" content="Moran R Ambar">
+<meta name="citation_author" content="Natan Potikha">
+<meta name="citation_author" content="Nikita Gupta">
+<meta name="citation_author" content="Nitzan Katz">
+<meta name="citation_author" content="Noam Velan">
+<meta name="citation_author" content="Ofir Roval">
+<meta name="citation_author" content="Ori Ram">
+<meta name="citation_author" content="Polina Zablotskaia">
+<meta name="citation_author" content="Prathamesh Bang">
+<meta name="citation_author" content="Priyanka Agrawal">
+<meta name="citation_author" content="Rakesh Ghiya">
+<meta name="citation_author" content="Sanjay Ganapathy">
+<meta name="citation_author" content="Simon Baumgartner">
+<meta name="citation_author" content="Sofia Erell">
+<meta name="citation_author" content="Sushant Prakash">
+<meta name="citation_author" content="Thibault Sellam">
+<meta name="citation_author" content="Vikram R Sudarshan">
+<meta name="citation_author" content="Xuanhui Wang">
+<meta name="citation_author" content="Yaroslav Akulov">
+<meta name="citation_author" content="Yulong Yang">
+<meta name="citation_author" content="ZHEN YANG">
+<meta name="citation_author" content="Zhixin Lai">
+<meta name="citation_author" content="Zhongru Wu">
+<meta name="citation_author" content="Avinatan Hassidim">
+<meta name="citation_author" content="Fernando Pereira">
+<meta name="citation_author" content="Slav Petrov">
+<meta name="citation_author" content="Srinivasan Venkatachary">
+<meta name="citation_author" content="Tulsee Doshi">
+<meta name="citation_author" content="Yossi Matias">
+<meta name="citation_author" content="Sasha Goldshtein">
+<meta name="citation_author" content="Dipanjan Das">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","name":"The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality","headline":"The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality","inLanguage":"en","url":"https://odyphus.github.io/llm-safety-papers/papers/d01991.html","identifier":{"@type":"PropertyValue","propertyID":"OpenReview","value":"PYYLCc0DHq"},"mainEntityOfPage":"https://odyphus.github.io/llm-safety-papers/papers/d01991.html","sameAs":"https://openreview.net/forum?id=PYYLCc0DHq","about":{"@type":"Thing","name":"幻觉与事实可靠性"},"keywords":["幻觉与事实可靠性"],"isPartOf":{"@type":"CreativeWork","name":"NeurIPS 2026","url":"https://neurips.cc/virtual/2026/papers.html"},"author":[{"@type":"Person","name":"Aileen Cheng"},{"@type":"Person","name":"Alon Jacovi"},{"@type":"Person","name":"Amir Globerson"},{"@type":"Person","name":"Ben Golan"},{"@type":"Person","name":"Zhaobin Kuang"},{"@type":"Person","name":"Chris Alberti"},{"@type":"Person","name":"Connie Tao"},{"@type":"Person","name":"Eyal Ben-David"},{"@type":"Person","name":"Gaurav Singh Tomar"},{"@type":"Person","name":"Lukas Haas"},{"@type":"Person","name":"Yonatan Bitton"},{"@type":"Person","name":"Adam Bloniarz"},{"@type":"Person","name":"Aijun Bai"},{"@type":"Person","name":"Andrew Wang"},{"@type":"Person","name":"Anfal Siddiqui"},{"@type":"Person","name":"Aravindan Raghuveer"},{"@type":"Person","name":"Arturo Bajuelos Castillo"},{"@type":"Person","name":"Aviel Atias"},{"@type":"Person","name":"Chang Liu"},{"@type":"Person","name":"Corey Fry"},{"@type":"Person","name":"Daniel Balle"},{"@type":"Person","name":"Deepanway Ghosal"},{"@type":"Person","name":"Doron Kukliansky"},{"@type":"Person","name":"Dror Marcus"},{"@type":"Person","name":"Elena Gribovskaya"},{"@type":"Person","name":"Eran Ofek"},{"@type":"Person","name":"Honglei Zhuang"},{"@type":"Person","name":"Itay Laish"},{"@type":"Person","name":"Jan Ackermann"},{"@type":"Person","name":"Lily Wang"},{"@type":"Person","name":"Megan Risdal"},{"@type":"Person","name":"Megan Barnes"},{"@type":"Person","name":"Michael Fink"},{"@type":"Person","name":"Mohamed Amin"},{"@type":"Person","name":"Moran R Ambar"},{"@type":"Person","name":"Natan Potikha"},{"@type":"Person","name":"Nikita Gupta"},{"@type":"Person","name":"Nitzan Katz"},{"@type":"Person","name":"Noam Velan"},{"@type":"Person","name":"Ofir Roval"},{"@type":"Person","name":"Ori Ram"},{"@type":"Person","name":"Polina Zablotskaia"},{"@type":"Person","name":"Prathamesh Bang"},{"@type":"Person","name":"Priyanka Agrawal"},{"@type":"Person","name":"Rakesh Ghiya"},{"@type":"Person","name":"Sanjay Ganapathy"},{"@type":"Person","name":"Simon Baumgartner"},{"@type":"Person","name":"Sofia Erell"},{"@type":"Person","name":"Sushant Prakash"},{"@type":"Person","name":"Thibault Sellam"},{"@type":"Person","name":"Vikram R Sudarshan"},{"@type":"Person","name":"Xuanhui Wang"},{"@type":"Person","name":"Yaroslav Akulov"},{"@type":"Person","name":"Yulong Yang"},{"@type":"Person","name":"ZHEN YANG"},{"@type":"Person","name":"Zhixin Lai"},{"@type":"Person","name":"Zhongru Wu"},{"@type":"Person","name":"Avinatan Hassidim"},{"@type":"Person","name":"Fernando Pereira"},{"@type":"Person","name":"Slav Petrov"},{"@type":"Person","name":"Srinivasan Venkatachary"},{"@type":"Person","name":"Tulsee Doshi"},{"@type":"Person","name":"Yossi Matias"},{"@type":"Person","name":"Sasha Goldshtein"},{"@type":"Person","name":"Dipanjan Das"}],"workExample":{"@type":"ScholarlyArticle","url":"https://arxiv.org/abs/2512.10791","identifier":"https://doi.org/10.48550/arxiv.2512.10791","version":"v1"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://odyphus.github.io/llm-safety-papers/","name":"大模型安全论文库"},{"@type":"ListItem","position":2,"item":"https://odyphus.github.io/llm-safety-papers/topics/hallucination.html","name":"幻觉与事实可靠性"},{"@type":"ListItem","position":3,"item":"https://odyphus.github.io/llm-safety-papers/papers/d01991.html","name":"The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality"}]}]}</script>
+</head><body><a class="skip" href="#main">跳到正文</a><header class="top"><nav aria-label="主导航" class="nav wrap"><a href="../" class="brand" id="brand" aria-label="全部论文"><img src="../assets/mark.svg" alt="" width="35" height="35"><span>LLM Safety Papers</span></a><div class="actions"><a href="../topics/" class="action aux" >主题目录</a><a href="../about.html" class="action aux" >收录说明</a><a href="../en/papers/d01991.html" class="action" id="switchLanguage" lang="en" title="Read in English">EN</a><a href="../#saved=1" class="action" aria-label="阅读清单"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21z"/></svg><span class="label">阅读清单</span><span id="savedN"></span></a><div class="tools"><button type="button" id="theme" class="icon" title="切换配色" aria-label="切换配色"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m7.07.93-1.41 1.41M22 12h-2m-.93 7.07-1.41-1.41M12 22v-2m-7.07-.93 1.41-1.41M2 12h2m.93-7.07 1.41 1.41"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button><a href="https://github.com/Odyphus/llm-safety-papers" class="action" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path transform="scale(1.5)" fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span class="label">GitHub</span></a></div></div></nav></header><main id="main" class="wrap detail"><nav class="trail" aria-label="位置"><a href="../" class="" >大模型安全论文库</a><a href="../topics/hallucination.html" class="" >幻觉与事实可靠性</a><span>D01991</span></nav><article><header class="paperhead"><div class="rowmeta"><span class="venue">NeurIPS 2026</span><span class="">Spotlight</span><span class="">幻觉与事实可靠性</span><span class="">相邻研究</span></div><h1 lang="en" class="paper-title">The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality</h1><p class="byline">Aileen Cheng, Alon Jacovi, Amir Globerson, Ben Golan, Zhaobin Kuang, Chris Alberti, Connie Tao, Eyal Ben-David, Gaurav Singh Tomar, Lukas Haas, Yonatan Bitton, Adam Bloniarz, Aijun Bai, Andrew Wang, Anfal Siddiqui, Aravindan Raghuveer, Arturo Bajuelos Castillo, Aviel Atias, Chang Liu, Corey Fry, Daniel Balle, Deepanway Ghosal, Doron Kukliansky, Dror Marcus, Elena Gribovskaya, Eran Ofek, Honglei Zhuang, Itay Laish, Jan Ackermann, Lily Wang, Megan Risdal, Megan Barnes, Michael Fink, Mohamed Amin, Moran R Ambar, Natan Potikha, Nikita Gupta, Nitzan Katz, Noam Velan, Ofir Roval, Ori Ram, Polina Zablotskaia, Prathamesh Bang, Priyanka Agrawal, Rakesh Ghiya, Sanjay Ganapathy, Simon Baumgartner, Sofia Erell, Sushant Prakash, Thibault Sellam, Vikram R Sudarshan, Xuanhui Wang, Yaroslav Akulov, Yulong Yang, ZHEN YANG, Zhixin Lai, Zhongru Wu, Avinatan Hassidim, Fernando Pereira, Slav Petrov, Srinivasan Venkatachary, Tulsee Doshi, Yossi Matias, Sasha Goldshtein, Dipanjan Das</p><div class="paper-actions"><a href="https://arxiv.org/html/2512.10791v1" class="btn solid" target="_blank" rel="noopener noreferrer" >HTML 全文<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://neurips.cc/virtual/2026/poster/139445" class="btn" target="_blank" rel="noopener noreferrer" >会议页与摘要<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://openreview.net/pdf?id=PYYLCc0DHq" class="btn" target="_blank" rel="noopener noreferrer" >PDF<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://openreview.net/forum?id=PYYLCc0DHq" class="btn" target="_blank" rel="noopener noreferrer" >OpenReview<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://arxiv.org/abs/2512.10791" class="btn" target="_blank" rel="noopener noreferrer" >arXiv<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><button class="btn save" data-code="D01991" aria-pressed="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21z"/></svg><span>加入清单</span></button></div></header><div class="details"><article><section><h2>来源与版本</h2><p><a href="https://neurips.cc/virtual/2026/poster/139445" class="" target="_blank" rel="noopener noreferrer" >会议页面</a>收录了这篇论文的摘要，评审记录见 <a href="https://openreview.net/forum?id=PYYLCc0DHq" class="" target="_blank" rel="noopener noreferrer" >OpenReview</a>。</p><p>关联预印本 <a href="https://arxiv.org/abs/2512.10791" class="" target="_blank" rel="noopener noreferrer" >arXiv:2512.10791</a>，内容和署名可能与会议版本有差异。</p><p>预印本 DOI 为 <a href="https://doi.org/10.48550/arxiv.2512.10791" class="" target="_blank" rel="noopener noreferrer" >10.48550/arxiv.2512.10791</a> · v1 · 2025-12-11</p><p>arXiv 学科分类为 Computation and Language (cs.CL) · Artificial Intelligence (cs.AI)</p><p>预印本署名为 Aileen Cheng, Alon Jacovi, Amir Globerson, Ben Golan, Charles Kwong, Chris Alberti, Connie Tao, Eyal Ben-David, Gaurav Singh Tomar, Lukas Haas, Yonatan Bitton, Adam Bloniarz, Aijun Bai, Andrew Wang, Anfal Siddiqui, Arturo Bajuelos Castillo, Aviel Atias, Chang Liu, Corey Fry, Daniel Balle, Deepanway Ghosal, Doron Kukliansky, Dror Marcus, Elena Gribovskaya, Eran Ofek, Honglei Zhuang, Itay Laish, Jan Ackermann, Lily Wang, Meg Risdal, Megan Barnes, Michael Fink, Mohamed Amin, Moran Ambar, Natan Potikha, Nikita Gupta, Nitzan Katz, Noam Velan, Ofir Roval, Ori Ram, Polina Zablotskaia, Prathamesh Bang, Priyanka Agrawal, Rakesh Ghiya, Sanjay Ganapathy, Simon Baumgartner, Sofia Erell, Sushant Prakash, Thibault Sellam, Vikram Rao, Xuanhui Wang, Yaroslav Akulov, Yulong Yang, Zhen Yang, Zhixin Lai, Zhongru Wu, Anca Dragan, Avinatan Hassidim, Fernando Pereira, Slav Petrov, Srinivasan Venkatachary, Tulsee Doshi, Yossi Matias, Sasha Goldshtein, Dipanjan Das</p></section><section><details class="cite"><summary>查看 BibTeX 引用模板</summary><pre id="citation">@inproceedings{neurips2026_D01991,
+  title = {{The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality}},
+  author = {Aileen Cheng and Alon Jacovi and Amir Globerson and Ben Golan and Zhaobin Kuang and Chris Alberti and Connie Tao and Eyal Ben-David and Gaurav Singh Tomar and Lukas Haas and Yonatan Bitton and Adam Bloniarz and Aijun Bai and Andrew Wang and Anfal Siddiqui and Aravindan Raghuveer and Arturo Bajuelos Castillo and Aviel Atias and Chang Liu and Corey Fry and Daniel Balle and Deepanway Ghosal and Doron Kukliansky and Dror Marcus and Elena Gribovskaya and Eran Ofek and Honglei Zhuang and Itay Laish and Jan Ackermann and Lily Wang and Megan Risdal and Megan Barnes and Michael Fink and Mohamed Amin and Moran R Ambar and Natan Potikha and Nikita Gupta and Nitzan Katz and Noam Velan and Ofir Roval and Ori Ram and Polina Zablotskaia and Prathamesh Bang and Priyanka Agrawal and Rakesh Ghiya and Sanjay Ganapathy and Simon Baumgartner and Sofia Erell and Sushant Prakash and Thibault Sellam and Vikram R Sudarshan and Xuanhui Wang and Yaroslav Akulov and Yulong Yang and ZHEN YANG and Zhixin Lai and Zhongru Wu and Avinatan Hassidim and Fernando Pereira and Slav Petrov and Srinivasan Venkatachary and Tulsee Doshi and Yossi Matias and Sasha Goldshtein and Dipanjan Das},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026},
+  note = {Evaluations \&amp; datasets},
+  url = {https://openreview.net/forum?id=PYYLCc0DHq}
+}</pre><button id="copyBib" class="btn">复制 BibTeX</button></details></section></article><aside><h2>论文信息</h2><dl><div><dt>会议</dt><dd><a href="../venues/neurips-2026.html" class="" >NeurIPS 2026</a></dd></div><div><dt>分轨</dt><dd>评测与数据集</dd></div><div><dt>主题</dt><dd><a href="../topics/hallucination.html" class="" >幻觉与事实可靠性</a></dd></div><div><dt>研究对象</dt><dd>多模态</dd></div><div><dt>范围</dt><dd>相邻研究</dd></div><div><dt>索引号</dt><dd>D01991</dd></div><div><dt>OpenReview</dt><dd><a href="https://openreview.net/forum?id=PYYLCc0DHq" class="mono" target="_blank" rel="noopener noreferrer" >PYYLCc0DHq</a></dd></div></dl></aside></div></article><section class="related"><h2>同主题论文</h2><ul><li><span>NeurIPS 2026</span><a href="../papers/d02111.html" class="" >MMLongCite: A Benchmark for Evaluating Faithfulness of Long-Context Vision-Language Models</a></li><li><span>ICLR 2027</span><a href="../papers/i13544.html" class="" >GAMUT: A Benchmark for Factual Completeness with Two-Level Meta-Rubrics</a></li><li><span>NeurIPS 2026</span><a href="../papers/d01327.html" class="" >HalluWorld: A Controlled Benchmark for Hallucination via Reference World Models</a></li><li><span>NeurIPS 2026</span><a href="../papers/d03793.html" class="" >AgentRobustBench: A Sim-to-Real Benchmark and Domain-Randomized RL Recipe for Tool-Use Agents</a></li></ul></section><p class="backtop"><a href="../#topic=H" class="btn" >筛选同主题论文</a></p></main><footer><div class="wrap"><div class="flex"><a href="../about.html" class="" >收录说明与来源</a><a href="../topics/" class="" >按主题浏览</a><a href="../venues/neurips-2026.html" class="" >NeurIPS 2026</a><a href="../venues/iclr-2027.html" class="" >ICLR 2027</a><a href="../data/llm-safety-papers.xlsx" class="" download>下载 Excel</a><a href="../data/library.json" class="" download>下载 JSON</a><a href="https://github.com/Odyphus/llm-safety-papers/issues" class="" target="_blank" rel="noopener noreferrer" >报告问题</a></div><p>本库独立整理。署名与版本可能变化，正式引用前请核对会议记录。 · 更新于 2026-12-24</p></div></footer><div id="toast" role="status" hidden></div><script id="settings" type="application/json">{"off":false,"en":false,"home":"../","root":"../","page":"papers/d01991.html"}</script>
+<script defer src="../assets/common.js?v=2"></script>
+</body></html>

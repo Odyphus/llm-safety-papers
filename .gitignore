@@ -1,0 +1,10 @@
+__pycache__/
+*.log
+.DS_Store
+.vscode/
+*.pdf
+*.xlsx
+!docs/data/llm-safety-papers.xlsx
+.env*
+*.jsonl
+*.tmp

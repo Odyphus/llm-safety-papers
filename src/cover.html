@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="noindex" />
+    <title>LLM Safety Papers · Preview artwork</title>
+    <link rel="stylesheet" href="../docs/assets/site.css" />
+    <style>
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        padding: 62px 72px 55px;
+        background: var(--paper);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+      header {
+        font: 600 25px/1.2 var(--serif);
+        letter-spacing: -0.02em;
+      }
+      header b {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header img {
+        width: 46px;
+      }
+      header span,
+      footer span {
+        font: 600 20px/1.15 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--green);
+      }
+      header span {
+        text-transform: uppercase;
+        font-size: 17px;
+      }
+      main {
+        margin: auto 0;
+        position: relative;
+        z-index: 1;
+      }
+      h1 {
+        font: 650 76px/1.02 var(--serif);
+        margin: 20px 0 0;
+        letter-spacing: -0.056em;
+        word-spacing: 0.025em;
+      }
+      h1[lang='zh'] {
+        font: 750 76px/1.17 var(--sans);
+        letter-spacing: -0.055em;
+      }
+      h1 em {
+        color: var(--green);
+        font-weight: 640;
+        font-style: normal;
+      }
+      .identity {
+        color: var(--accent);
+        font: 600 23px var(--mono);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        letter-spacing: 0.018em;
+      }
+      .identity:before {
+        content: '';
+        width: 38px;
+        height: 3px;
+        background: var(--accent);
+      }
+      p {
+        font: 500 27px/1.36 var(--sans);
+        color: var(--sub);
+        margin: 22px 0 0;
+      }
+      footer {
+        margin: 0;
+        padding-bottom: 8px;
+        border-top: 2px solid var(--line);
+        padding-top: 22px;
+        font: 600 23px/1.12 var(--sans);
+        color: var(--deep);
+      }
+      footer span {
+        color: var(--sub);
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .art {
+        width: 450px;
+        position: absolute;
+        top: 170px;
+        right: 30px;
+        transform: rotate(-2deg);
+        color: var(--green);
+      }
+      .art svg {
+        position: static;
+        display: block;
+        max-height: none;
+        height: auto;
+        width: 100%;
+        color: inherit;
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b><img alt="" src="../docs/assets/mark.svg" />LLM Safety Papers</b
+      ><span>Research index &nbsp;/&nbsp; 2026 — 27</span>
+    </header>
+    <main>
+      <div class="identity">NeurIPS 2026 &nbsp; / &nbsp; ICLR 2027</div>
+      <h1 lang="zh" id="zh" hidden>大模型安全论文库</h1>
+      <h1 id="en">LLM <em>Safety</em> Papers</h1>
+      <p id="focus">Browse by topic, venue or author</p>
+    </main>
+    <div class="art"></div>
+    <footer><b id="metrics"></b><span>odyphus.github.io/llm-safety-papers</span></footer>
+    <script>
+      (async function () {
+        const zh = location.hash === '#zh';
+        document.documentElement.lang = zh ? 'zh-CN' : 'en';
+        document.getElementById('en').hidden = zh;
+        document.getElementById('zh').hidden = !zh;
+        const doc = await (await fetch('../docs/data/library.json')).json();
+        const n = doc.papers.length.toLocaleString('en-US');
+        const k = Object.keys(doc.meta.topics).length;
+        if (zh) document.getElementById('focus').textContent = '按主题、会议和作者检索';
+        document.getElementById('metrics').textContent = zh
+          ? n + ' 篇论文   ·   ' + k + ' 个研究主题'
+          : n + ' papers   ·   ' + k + ' research topics';
+        document.querySelector('.art').innerHTML = await (await fetch('folio.svg')).text();
+        document.body.dataset.loaded = 'yes';
+      })();
+    </script>
+  </body>
+</html>

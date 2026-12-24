@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems | NeurIPS 2026</title>
+<meta name="description" content="NeurIPS 2026 · Poster · 智能体与工具安全 · D01658 — PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent…。查看摘要来源、全文入口与引用信息。">
+<meta name="theme-color" content="#00594b"><script>(function () {
+  'use strict';
+  let t = '';
+  try {
+    t = localStorage.getItem('lsp-theme');
+  } catch {}
+  document.documentElement.dataset.theme =
+    t === 'dark' || t === 'light'
+      ? t
+      : window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="preload" href="../assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://odyphus.github.io/llm-safety-papers/papers/d01658.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://odyphus.github.io/llm-safety-papers/papers/d01658.html">
+<link rel="alternate" hreflang="en" href="https://odyphus.github.io/llm-safety-papers/en/papers/d01658.html">
+<link rel="alternate" hreflang="x-default" href="https://odyphus.github.io/llm-safety-papers/papers/d01658.html">
+<meta property="og:title" content="PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems | NeurIPS 2026">
+<meta property="og:description" content="NeurIPS 2026 · Poster · 智能体与工具安全 · D01658 — PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent…。查看摘要来源、全文入口与引用信息。">
+<meta property="og:site_name" content="LLM Safety Papers">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://odyphus.github.io/llm-safety-papers/papers/d01658.html">
+<meta property="og:image" content="https://odyphus.github.io/llm-safety-papers/assets/cover-zh.png">
+<meta property="og:image:alt" content="大模型安全论文库 · NeurIPS 2026 / ICLR 2027">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:image:alt" content="大模型安全论文库 · NeurIPS 2026 / ICLR 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems | NeurIPS 2026">
+<meta name="twitter:description" content="NeurIPS 2026 · Poster · 智能体与工具安全 · D01658 — PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent…。查看摘要来源、全文入口与引用信息。">
+<meta name="twitter:image" content="https://odyphus.github.io/llm-safety-papers/assets/cover-zh.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="citation_title" content="PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems">
+<meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=jWQ6jNKfWI">
+<meta name="citation_pdf_url" content="https://openreview.net/pdf?id=jWQ6jNKfWI">
+<meta name="citation_language" content="en">
+<meta name="citation_conference_title" content="NeurIPS 2026">
+<meta name="citation_author" content="Tristan Bilot">
+<meta name="citation_author" content="Zhilu Zhang">
+<meta name="citation_author" content="Kay Liu">
+<meta name="citation_author" content="Mikhail Kuznetsov">
+<meta name="citation_author" content="Wei Ding">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","name":"PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems","headline":"PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems","inLanguage":"en","url":"https://odyphus.github.io/llm-safety-papers/papers/d01658.html","identifier":{"@type":"PropertyValue","propertyID":"OpenReview","value":"jWQ6jNKfWI"},"mainEntityOfPage":"https://odyphus.github.io/llm-safety-papers/papers/d01658.html","sameAs":"https://openreview.net/forum?id=jWQ6jNKfWI","about":{"@type":"Thing","name":"智能体与工具安全"},"keywords":["智能体与工具安全"],"isPartOf":{"@type":"CreativeWork","name":"NeurIPS 2026","url":"https://neurips.cc/virtual/2026/papers.html"},"author":[{"@type":"Person","name":"Tristan Bilot"},{"@type":"Person","name":"Zhilu Zhang"},{"@type":"Person","name":"Kay Liu"},{"@type":"Person","name":"Mikhail Kuznetsov"},{"@type":"Person","name":"Wei Ding"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://odyphus.github.io/llm-safety-papers/","name":"大模型安全论文库"},{"@type":"ListItem","position":2,"item":"https://odyphus.github.io/llm-safety-papers/topics/agents.html","name":"智能体与工具安全"},{"@type":"ListItem","position":3,"item":"https://odyphus.github.io/llm-safety-papers/papers/d01658.html","name":"PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems"}]}]}</script>
+</head><body><a class="skip" href="#main">跳到正文</a><header class="top"><nav aria-label="主导航" class="nav wrap"><a href="../" class="brand" id="brand" aria-label="全部论文"><img src="../assets/mark.svg" alt="" width="35" height="35"><span>LLM Safety Papers</span></a><div class="actions"><a href="../topics/" class="action aux" >主题目录</a><a href="../about.html" class="action aux" >收录说明</a><a href="../en/papers/d01658.html" class="action" id="switchLanguage" lang="en" title="Read in English">EN</a><a href="../#saved=1" class="action" aria-label="阅读清单"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21z"/></svg><span class="label">阅读清单</span><span id="savedN"></span></a><div class="tools"><button type="button" id="theme" class="icon" title="切换配色" aria-label="切换配色"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m7.07.93-1.41 1.41M22 12h-2m-.93 7.07-1.41-1.41M12 22v-2m-7.07-.93 1.41-1.41M2 12h2m.93-7.07 1.41 1.41"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button><a href="https://github.com/Odyphus/llm-safety-papers" class="action" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path transform="scale(1.5)" fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span class="label">GitHub</span></a></div></div></nav></header><main id="main" class="wrap detail"><nav class="trail" aria-label="位置"><a href="../" class="" >大模型安全论文库</a><a href="../topics/agents.html" class="" >智能体与工具安全</a><span>D01658</span></nav><article><header class="paperhead"><div class="rowmeta"><span class="venue">NeurIPS 2026</span><span class="">Poster</span><span class="">智能体与工具安全</span></div><h1 lang="en" class="paper-title">PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems</h1><p class="byline">Tristan Bilot, Zhilu Zhang, Kay Liu, Mikhail Kuznetsov, Wei Ding</p><div class="paper-actions"><a href="https://neurips.cc/virtual/2026/poster/139127" class="btn solid" target="_blank" rel="noopener noreferrer" >会议页与摘要<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://openreview.net/pdf?id=jWQ6jNKfWI" class="btn" target="_blank" rel="noopener noreferrer" >PDF<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><a href="https://openreview.net/forum?id=jWQ6jNKfWI" class="btn" target="_blank" rel="noopener noreferrer" >OpenReview<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5H8m11 0v11"/></svg></a><button class="btn save" data-code="D01658" aria-pressed="false"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21z"/></svg><span>加入清单</span></button></div></header><div class="details"><article><section><h2>来源与版本</h2><p><a href="https://neurips.cc/virtual/2026/poster/139127" class="" target="_blank" rel="noopener noreferrer" >会议页面</a>收录了这篇论文的摘要，评审记录见 <a href="https://openreview.net/forum?id=jWQ6jNKfWI" class="" target="_blank" rel="noopener noreferrer" >OpenReview</a>。</p></section><section><details class="cite"><summary>查看 BibTeX 引用模板</summary><pre id="citation">@inproceedings{neurips2026_D01658,
+  title = {{PurpleAudit: A Co-Evolutionary Auditing Framework for Task Hijacking in Multi-Agent Systems}},
+  author = {Tristan Bilot and Zhilu Zhang and Kay Liu and Mikhail Kuznetsov and Wei Ding},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026},
+  note = {Evaluations \&amp; datasets},
+  url = {https://openreview.net/forum?id=jWQ6jNKfWI}
+}</pre><button id="copyBib" class="btn">复制 BibTeX</button></details></section></article><aside><h2>论文信息</h2><dl><div><dt>会议</dt><dd><a href="../venues/neurips-2026.html" class="" >NeurIPS 2026</a></dd></div><div><dt>分轨</dt><dd>评测与数据集</dd></div><div><dt>主题</dt><dd><a href="../topics/agents.html" class="" >智能体与工具安全</a></dd></div><div><dt>研究对象</dt><dd>智能体</dd></div><div><dt>范围</dt><dd>安全研究</dd></div><div><dt>索引号</dt><dd>D01658</dd></div><div><dt>OpenReview</dt><dd><a href="https://openreview.net/forum?id=jWQ6jNKfWI" class="mono" target="_blank" rel="noopener noreferrer" >jWQ6jNKfWI</a></dd></div></dl></aside></div></article><section class="related"><h2>同主题论文</h2><ul><li><span>ICLR 2027</span><a href="../papers/i05307.html" class="" >MOSAIC: Unified Outcome-Aware Security Auditing for LLM-Based Multi-Agent Systems</a></li><li><span>NeurIPS 2026</span><a href="../papers/n09760.html" class="" >AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems</a></li><li><span>NeurIPS 2026</span><a href="../papers/d04268.html" class="" >ORBIT: A Framework for Multi-Agent Safety and Security Evaluations</a></li><li><span>ICLR 2027</span><a href="../papers/i01020.html" class="" >Agent Harness Distillation: Inference-Time Harness Extraction and Exploitation in Autonomous Multi-Agent Systems</a></li></ul></section><p class="backtop"><a href="../#topic=A" class="btn" >筛选同主题论文</a></p></main><footer><div class="wrap"><div class="flex"><a href="../about.html" class="" >收录说明与来源</a><a href="../topics/" class="" >按主题浏览</a><a href="../venues/neurips-2026.html" class="" >NeurIPS 2026</a><a href="../venues/iclr-2027.html" class="" >ICLR 2027</a><a href="../data/llm-safety-papers.xlsx" class="" download>下载 Excel</a><a href="../data/library.json" class="" download>下载 JSON</a><a href="https://github.com/Odyphus/llm-safety-papers/issues" class="" target="_blank" rel="noopener noreferrer" >报告问题</a></div><p>本库独立整理。署名与版本可能变化，正式引用前请核对会议记录。 · 更新于 2026-12-24</p></div></footer><div id="toast" role="status" hidden></div><script id="settings" type="application/json">{"off":false,"en":false,"home":"../","root":"../","page":"papers/d01658.html"}</script>
+<script defer src="../assets/common.js?v=2"></script>
+</body></html>

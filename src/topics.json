@@ -1,0 +1,70 @@
+{
+  "A": [
+    "研究智能体使用外部工具、记忆和环境时怎样遵守权限、保护数据并避免错误操作。",
+    "How agents interact with tools, memory and external environments, including permission boundaries, data protection and unintended actions."
+  ],
+  "H": [
+    "讨论模型在回答中编造事实、引用或证据的现象，以及如何发现错误、核实信息并表达不确定性。",
+    "Fabricated facts, citations and evidence in model responses, including ways to detect errors, verify claims and express uncertainty."
+  ],
+  "R": [
+    "研究模型如何遵循安全规范，以及何时应该回答、拒绝或要求补充信息。",
+    "How models follow safety policies and decide when to respond, decline a request or ask for clarification."
+  ],
+  "C": [
+    "研究怎样发现模型隐瞒信息、规避监督或偏离目标的行为，以及监督者能否可靠地识别这些行为。",
+    "Concealment, evasion and behavior that diverges from intended goals, together with methods for detecting and monitoring these risks."
+  ],
+  "D": [
+    "关注训练数据、用户对话和系统上下文中的敏感信息，涵盖记忆、泄露风险与隐私保护。",
+    "Sensitive information in training data, conversations and system context, including memorization, disclosure risks and privacy protection."
+  ],
+  "W": [
+    "研究如何判断生成内容的来源、识别水印、追踪作品使用情况与保护创作者权益。",
+    "Attribution of generated content, watermark detection, tracing the use of creative works and protecting creators’ rights."
+  ],
+  "B": [
+    "讨论数据、模型或输入受到恶意干扰后产生的异常行为，以及如何检测和缓解这类风险。",
+    "Unexpected behavior caused by compromised data, models or inputs, and methods to detect and mitigate these risks."
+  ],
+  "E": [
+    "研究不同文化和社会规范如何影响模型行为，以及模型的广泛使用对个人、群体和公共生活的影响。",
+    "How social and cultural norms shape model behavior and how widespread use affects individuals, communities and public life."
+  ],
+  "J": [
+    "研究模型在对抗性请求下能否保持安全边界，涵盖越狱风险评估与防御方法。",
+    "Whether models maintain safety boundaries under adversarial requests, including assessments of jailbreak risk and defenses."
+  ],
+  "S": [
+    "涵盖安全测试集、评判标准，以及识别和拦截高风险输入或输出的保护机制。",
+    "Safety benchmarks, evaluation criteria and safeguards for detecting and intercepting high-risk inputs or outputs."
+  ],
+  "T": [
+    "关注模型获得高分却偏离任务目标的现象，包括奖励设计缺陷、评判偏差和评估操纵。",
+    "Cases where high scores diverge from task goals, including flawed rewards, biased judgments and manipulation of evaluations."
+  ],
+  "U": [
+    "研究如何让模型遗忘指定数据或知识，以及怎样检验移除效果和其他能力的保留情况。",
+    "Removing specific data or knowledge from models and testing both the removal and the retention of other capabilities."
+  ],
+  "M": [
+    "考察模型被滥用的风险，以及模型在高风险场景中出现错误可能带来的后果。",
+    "Risks of model misuse and the consequences of model errors in high-stakes settings."
+  ],
+  "Y": [
+    "关注模型附和错误观点、强化用户偏见或传播误导性信息的行为。",
+    "Model behavior that reinforces false beliefs, echoes user biases or spreads misleading information."
+  ],
+  "F": [
+    "研究模型面对不同群体、语言和文化背景时，在输出内容、能力表现和待遇上的系统性差异。",
+    "Systematic differences in outputs, performance and treatment across groups, languages and cultural contexts."
+  ],
+  "P": [
+    "研究模型怎样区分可信指令与外部内容中的不可信指令，涵盖直接和间接提示注入。",
+    "How models distinguish trusted instructions from untrusted ones in external content, including direct and indirect prompt injection."
+  ],
+  "V": [
+    "关注模型控制机器人或其他物理设备时的安全约束、环境风险和动作后果。",
+    "Safety constraints, environmental hazards and the consequences of actions when models control robots or other physical devices."
+  ]
+}

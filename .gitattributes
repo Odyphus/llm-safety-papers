@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.xlsx binary
+docs/**/*.html linguist-generated=true
+docs/*.html linguist-generated=true
+docs/**/sitemap.xml linguist-generated=true
+docs/sitemap.xml linguist-generated=true
+docs/data/library.json linguist-generated=true
